@@ -9,53 +9,96 @@
     <link rel="stylesheet" href="css/style.css" />
 
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
 
-  <body>
-    <header>
-      <h1 class="text-4xl font-bold">Todo List</h1>
-    </header>
+  <body class="bg-gray-900 min-h-screen flex flex-col">
+    <main class="flex-grow flex items-center justify-center">
+      <div class="bg-gray-800 text-white p-6 rounded-xl shadow-lg">
+        <h1 class="text-2xl font-bold text-center mb-6">Todo List</h1>
 
-    <main>
-      <form>
-        <input
-          type="text"
-          id="task-input"
-          placeholder="Add a new task"
-          class="border p-2 rounded"
-        />
-        <input type="date" id="due-date-input" class="border p-2 rounded" />
-        <button
-          type="button"
-          onclick="validateForm();"
-          class="bg-blue-500 text-white p-[8px] rounded"
-        >
-          Add
-        </button>
-      </form>
+        <form class="flex items-center space-x-3 mb-6">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Add a new task"
+            class="flex-1 px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+          />
+          <input
+            type="date"
+            id="due-date-input"
+            class="px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+          />
+          <button
+            type="button"
+            onclick="validateForm();"
+            class="bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded-lg text-white text-sm font-bold"
+          >
+            +
+          </button>
+        </form>
 
-      <section>
-        <button class="bg-green-500 text-white p-2 rounded">Filter</button>
-        <button onclick="deleteAll()" class="bg-red-500 text-white p-2 rounded">
-          Delete All
-        </button>
-      </section>
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center space-x-3 flex-1">
+            <input
+              type="text"
+              id="filter-task"
+              placeholder="Filter by task..."
+              class="flex-1 px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <input
+              type="date"
+              id="filter-date"
+              class="px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <select
+              id="filter-status"
+              class="px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm w-[140px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="">All</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <button
+              type="button"
+              onclick="applyFilter()"
+              class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg text-sm font-bold"
+            >
+              FILTER
+            </button>
+          </div>
 
-      <section>
-        <header>
-          <h2 class="text-2xl font-semibold">Tasks</h2>
-        </header>
+          <button
+            onclick="deleteAll()"
+            class="bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded-lg ml-4 text-sm font-bold"
+          >
+            DELETE ALL
+          </button>
+        </div>
 
-        <ul class="my-4" id="task-list">
-          <li class="border-b py-2">Task 1</li>
-          <li class="border-b py-2">Task 2</li>
-          <li class="border-b py-2">Task 3</li>
-        </ul>
-      </section>
+        <div class="bg-gray-900 rounded-lg overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-900 text-gray-400 uppercase text-xs">
+              <tr>
+                <th class="px-4 py-2 text-left">Task</th>
+                <th class="px-4 py-2 text-left">Due Date</th>
+                <th class="px-4 py-2 text-left">Status</th>
+                <th class="px-4 py-2 text-left">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="task-list">
+              <tr>
+                <td colspan="4" class="text-center text-gray-400 py-4">
+                  No task found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </main>
 
-    <footer>
+    <footer class="bg-gray-800 text-center text-gray-500 text-sm py-4">
       <span>&copy; 2025 Rio Alifian Santoso. All rights reserved.</span>
     </footer>
 
